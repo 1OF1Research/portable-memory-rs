@@ -1,0 +1,81 @@
+== slice 2 part 1: import -> export round-trip ==
+PASS  fixtures/sample.mem: bundle verifies (§4 step 1)
+PASS  fixtures/sample.mem: all 5 streams byte-identical
+PASS  fixtures/sample.mem: CHECKSUMS byte-identical
+PASS  fixtures/sample.mem: manifest counts agrees
+PASS  fixtures/sample.mem: manifest files agrees
+PASS  fixtures/sample.mem: re-import converges (export unchanged)
+PASS  fixtures/sample-1.1.mem: bundle verifies (§4 step 1)
+PASS  fixtures/sample-1.1.mem: all 2 streams byte-identical
+PASS  fixtures/sample-1.1.mem: CHECKSUMS byte-identical
+PASS  fixtures/sample-1.1.mem: manifest counts agrees
+PASS  fixtures/sample-1.1.mem: manifest files agrees
+PASS  fixtures/sample-1.1.mem: manifest bundleDigest agrees
+PASS  fixtures/sample-1.1.mem: manifest coverage agrees
+PASS  fixtures/sample-1.1.mem: manifest scopes agrees
+PASS  fixtures/sample-1.1.mem: re-import converges (export unchanged)
+PASS  fixtures/sample-1.2.mem: bundle verifies (§4 step 1)
+PASS  fixtures/sample-1.2.mem: all 9 streams byte-identical
+PASS  fixtures/sample-1.2.mem: CHECKSUMS byte-identical
+PASS  fixtures/sample-1.2.mem: manifest counts agrees
+PASS  fixtures/sample-1.2.mem: manifest files agrees
+PASS  fixtures/sample-1.2.mem: manifest bundleDigest agrees
+PASS  fixtures/sample-1.2.mem: manifest coverage agrees
+PASS  fixtures/sample-1.2.mem: manifest scopes agrees
+PASS  fixtures/sample-1.2.mem: re-import converges (export unchanged)
+PASS  fixtures/minimal-1.2.mem: bundle verifies (§4 step 1)
+PASS  fixtures/minimal-1.2.mem: all 3 streams byte-identical
+PASS  fixtures/minimal-1.2.mem: CHECKSUMS byte-identical
+PASS  fixtures/minimal-1.2.mem: manifest counts agrees
+PASS  fixtures/minimal-1.2.mem: manifest files agrees
+PASS  fixtures/minimal-1.2.mem: manifest bundleDigest agrees
+PASS  fixtures/minimal-1.2.mem: re-import converges (export unchanged)
+PASS  vectors/signed.mem: bundle verifies (§4 step 1)
+PASS  vectors/signed.mem: all 2 streams byte-identical
+PASS  vectors/signed.mem: CHECKSUMS byte-identical
+PASS  vectors/signed.mem: manifest counts agrees
+PASS  vectors/signed.mem: manifest files agrees
+PASS  vectors/signed.mem: re-import converges (export unchanged)
+== slice 2 part 1b: ext sidecar census (§3.2) ==
+PASS  ext episode tx_34ae29f0cbd63418a690fea2: x-vendor held in sidecar
+PASS  ext entity ent_alice: x-crm held in sidecar
+PASS  ext edge edge_alice_macpaw: x-weight held in sidecar
+PASS  ext fact fact_1: x-rank held in sidecar
+PASS  ext fact fact_1: x-source held in sidecar
+PASS  ext context ctx_comms: visibility held in sidecar
+PASS  ext category (id-less, identity-keyed): x-color held in sidecar
+PASS  ext preference (id-less, identity-keyed): x-updated held in sidecar
+PASS  ext episodeLink (id-less, identity-keyed): x-origin held in sidecar
+PASS  ext factLink (id-less, identity-keyed): x-note held in sidecar
+PASS  ext episode ep_0002 (format 1.0 bundle): vendorScore held in sidecar
+PASS  ext episode ep_0001 (signed fixture): vendorId UInt64.max held exactly
+== slice 2 part 2: tombstone probe (§5) ==
+PASS  probe A episode tx_b90facebe577cefe83f1728f: tombstoned before import, stale bundle never resurrects
+PASS  probe A entity ent_macpaw: tombstoned before import, stale bundle never resurrects
+PASS  probe A edge edge_alice_macpaw: tombstoned before import, stale bundle never resurrects
+PASS  probe A fact fact_2: tombstoned before import, stale bundle never resurrects
+PASS  probe A context ctx_instructions: tombstoned before import, stale bundle never resurrects
+PASS  probe A category (identity-addressed): tombstoned before import, stale bundle never resurrects
+PASS  probe A preference (identity-addressed): tombstoned before import, stale bundle never resurrects
+PASS  probe A episodeLink (identity-addressed): tombstoned before import, stale bundle never resurrects
+PASS  probe A factLink (identity-addressed): tombstoned before import, stale bundle never resurrects
+PASS  probe A+ parent rule: edge to a tombstoned entity never merges
+PASS  probe B same-bundle: tombstone in the bundle beats its stale row
+PASS  probe C delete-then-stale-reimport: deleted episode never resurrects
+PASS  probe D derived list: named artifact removed and barred from return
+PASS  probe R redact: content purged, tombstone retained, no resurrection
+== slice 2 part 3: transfer adapter parity ==
+PASS  adapter: 11 episodes from the sample export (duplicate collapsed), got 11
+PASS  adapter: episode line 1 byte-identical
+PASS  adapter: episode line 2 byte-identical
+PASS  adapter: episode line 3 byte-identical
+PASS  adapter: episode line 4 byte-identical
+PASS  adapter: episode line 5 byte-identical
+PASS  adapter: episode line 6 byte-identical
+PASS  adapter: episode line 7 byte-identical
+PASS  adapter: episode line 8 byte-identical
+PASS  adapter: episode line 9 byte-identical
+PASS  adapter: episode line 10 byte-identical
+PASS  adapter: episode line 11 byte-identical
+PASS  adapter: exported episode stream byte-identical to expected-episode.jsonl
+== TOTAL: 76 passed, 0 failed ==
