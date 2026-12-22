@@ -19,6 +19,15 @@
 //! application (§5), `ext` sidecar split/merge (§3.2) as a store operation,
 //! and the manifest-diagnostics wording (which pins the reference
 //! validators' words, not the format — see Conformance/vectors/README.md).
+//!
+//! Slice 2 (2026-12-22) adds those store operations in
+//! [`store`](crate::store) — import in the §4 order with merge-by-key
+//! (§4.1), the §3.2 `ext` split/merge on every kind, tombstone-first
+//! no-resurrection (§5) — and the memory-transfer text adapter in
+//! [`adapter`](crate::adapter). See SLICE-2.md.
+
+pub mod adapter;
+pub mod store;
 
 use serde_json::Value;
 use sha2::{Digest, Sha256};
