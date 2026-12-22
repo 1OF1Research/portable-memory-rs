@@ -1,0 +1,121 @@
+== canonical-json vectors: 26 cases ==
+PASS  vector number: whole-valued float -> integer
+PASS  vector number: whole-valued float 3.0 -> 3
+PASS  vector number: negative zero normalizes to 0
+PASS  vector number: fractional shortest form 0.7
+PASS  vector number: fractional shortest form 0.92
+PASS  vector number: 0.1+0.2 shortest form
+PASS  vector number: large integral double < 1e16 as digits
+PASS  vector number: 2^53 exact
+PASS  vector number: plain integer
+PASS  vector number: 2^53+1 integer exact
+PASS  vector number: Int64.max exact
+PASS  vector number: UInt64.max exact (bigint field)
+PASS  vector number: mixed magnitudes
+PASS  vector bool/null: preserved
+PASS  vector string: forward slash NOT escaped
+PASS  vector string: non-ASCII emitted raw (not \u)
+PASS  vector string: short escape forms for tab/newline/quote/backslash
+PASS  vector string: control char < 0x20 -> lowercase \u00xx
+PASS  vector string: empty string value
+PASS  vector keys: sorted ascending (BMP)
+PASS  vector keys: digit < uppercase < lowercase by code point
+PASS  vector keys: sorted recursively in nested object
+PASS  vector array: element order preserved (NOT sorted)
+PASS  vector containers: empty object and array
+PASS  vector top-level array
+PASS  vector top-level empty object
+== bundle fixtures/sample.mem ==
+PASS  fixtures/sample.mem: manifest.json is canonical bytes
+PASS  fixtures/sample.mem: CHECKSUMS format + path sort
+PASS  fixtures/sample.mem: sha256 audit/tombstones.jsonl
+PASS  fixtures/sample.mem: sha256 items/edge.jsonl
+PASS  fixtures/sample.mem: sha256 items/entity.jsonl
+PASS  fixtures/sample.mem: sha256 items/episode.jsonl
+PASS  fixtures/sample.mem: sha256 items/vendorThing.jsonl
+PASS  fixtures/sample.mem: manifest files[] == CHECKSUMS == disk
+PASS  fixtures/sample.mem: canonical round-trip audit/tombstones.jsonl (1 lines)
+PASS  fixtures/sample.mem: canonical round-trip items/edge.jsonl (1 lines)
+PASS  fixtures/sample.mem: canonical round-trip items/entity.jsonl (1 lines)
+PASS  fixtures/sample.mem: canonical round-trip items/episode.jsonl (2 lines)
+PASS  fixtures/sample.mem: foreign passthrough framing items/vendorThing.jsonl (1 lines)
+PASS  fixtures/sample.mem: count edge = 1
+PASS  fixtures/sample.mem: count entity = 1
+PASS  fixtures/sample.mem: count episode = 2
+PASS  fixtures/sample.mem: count tombstone = 1
+PASS  fixtures/sample.mem: count vendorThing = 1
+== bundle fixtures/sample-1.1.mem ==
+PASS  fixtures/sample-1.1.mem: manifest.json is canonical bytes
+PASS  fixtures/sample-1.1.mem: CHECKSUMS format + path sort
+PASS  fixtures/sample-1.1.mem: sha256 items/context.jsonl
+PASS  fixtures/sample-1.1.mem: sha256 items/episode.jsonl
+PASS  fixtures/sample-1.1.mem: manifest files[] == CHECKSUMS == disk
+PASS  fixtures/sample-1.1.mem: bundleDigest recomputes
+PASS  fixtures/sample-1.1.mem: canonical round-trip items/context.jsonl (3 lines)
+PASS  fixtures/sample-1.1.mem: canonical round-trip items/episode.jsonl (11 lines)
+PASS  fixtures/sample-1.1.mem: count context = 3
+PASS  fixtures/sample-1.1.mem: count episode = 11
+== bundle fixtures/sample-1.2.mem ==
+PASS  fixtures/sample-1.2.mem: manifest.json is canonical bytes
+PASS  fixtures/sample-1.2.mem: CHECKSUMS format + path sort
+PASS  fixtures/sample-1.2.mem: sha256 items/category.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/context.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/edge.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/entity.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/episode.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/episodeLink.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/fact.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/factLink.jsonl
+PASS  fixtures/sample-1.2.mem: sha256 items/preference.jsonl
+PASS  fixtures/sample-1.2.mem: manifest files[] == CHECKSUMS == disk
+PASS  fixtures/sample-1.2.mem: bundleDigest recomputes
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/category.jsonl (1 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/context.jsonl (3 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/edge.jsonl (1 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/entity.jsonl (2 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/episode.jsonl (11 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/episodeLink.jsonl (1 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/fact.jsonl (2 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/factLink.jsonl (1 lines)
+PASS  fixtures/sample-1.2.mem: canonical round-trip items/preference.jsonl (2 lines)
+PASS  fixtures/sample-1.2.mem: count category = 1
+PASS  fixtures/sample-1.2.mem: count context = 3
+PASS  fixtures/sample-1.2.mem: count edge = 1
+PASS  fixtures/sample-1.2.mem: count entity = 2
+PASS  fixtures/sample-1.2.mem: count episode = 11
+PASS  fixtures/sample-1.2.mem: count episodeLink = 1
+PASS  fixtures/sample-1.2.mem: count fact = 2
+PASS  fixtures/sample-1.2.mem: count factLink = 1
+PASS  fixtures/sample-1.2.mem: count preference = 2
+== bundle fixtures/minimal-1.2.mem ==
+PASS  fixtures/minimal-1.2.mem: manifest.json is canonical bytes
+PASS  fixtures/minimal-1.2.mem: CHECKSUMS format + path sort
+PASS  fixtures/minimal-1.2.mem: sha256 audit/tombstones.jsonl
+PASS  fixtures/minimal-1.2.mem: sha256 items/episode.jsonl
+PASS  fixtures/minimal-1.2.mem: sha256 items/example.note.jsonl
+PASS  fixtures/minimal-1.2.mem: manifest files[] == CHECKSUMS == disk
+PASS  fixtures/minimal-1.2.mem: bundleDigest recomputes
+PASS  fixtures/minimal-1.2.mem: canonical round-trip audit/tombstones.jsonl (1 lines)
+PASS  fixtures/minimal-1.2.mem: canonical round-trip items/episode.jsonl (1 lines)
+PASS  fixtures/minimal-1.2.mem: foreign passthrough framing items/example.note.jsonl (1 lines)
+PASS  fixtures/minimal-1.2.mem: count episode = 1
+PASS  fixtures/minimal-1.2.mem: count example.note = 1
+PASS  fixtures/minimal-1.2.mem: count tombstone = 1
+== bundle vectors/signed.mem ==
+PASS  vectors/signed.mem: manifest.json is canonical bytes
+PASS  vectors/signed.mem: CHECKSUMS format + path sort
+PASS  vectors/signed.mem: sha256 items/entity.jsonl
+PASS  vectors/signed.mem: sha256 items/episode.jsonl
+PASS  vectors/signed.mem: manifest files[] == CHECKSUMS == disk
+PASS  vectors/signed.mem: canonical round-trip items/entity.jsonl (1 lines)
+PASS  vectors/signed.mem: canonical round-trip items/episode.jsonl (2 lines)
+PASS  vectors/signed.mem: count entity = 1
+PASS  vectors/signed.mem: count episode = 2
+== signed fixture ==
+PASS  signature: token shape ed25519:<pubHex>:<sigHex> with the test key
+PASS  signature: manifest.sig verifies over manifest.json
+PASS  signature: one flipped byte must fail
+PASS  signature: test seed derives the published public key
+PASS  signature: own signature over manifest verifies
+NOTE  signature: own deterministic signature equals published bytes: true
+== TOTAL: 112 passed, 0 failed ==

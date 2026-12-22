@@ -1,0 +1,11 @@
+[package]
+name = "portable-memory"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Clean-room Rust implementation of the Portable Memory format (MacPaw Research proposal), slice 1: Canonical JSON + bundle integrity + Ed25519 verification against the published conformance vectors and fixtures."
+
+[dependencies]
+serde_json = { version = "=1.0.154", features = ["arbitrary_precision"] }
+sha2 = "=0.10.9"
+ed25519-dalek = "=2.2.0"
