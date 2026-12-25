@@ -1,0 +1,12 @@
+== slice 3: two-writer convergence ==
+PASS  writers diverged: A's export drops the deleted episode, B's carries it and the addition
+PASS  A-then-B: the deleted episode never lands
+PASS  A-then-B: writer B's addition survives
+PASS  A-then-B: the tombstone travels in the merged export
+PASS  B-then-A: the deleted episode never lands
+PASS  B-then-A: writer B's addition survives
+PASS  B-then-A: the tombstone travels in the merged export
+PASS  both merge orders converge to the same export, byte for byte
+PASS  a further stale re-import after convergence changes nothing
+PASS  per-kind counts in the converged store match the base (one episode out, one in)
+== TOTAL: 10 passed, 0 failed ==
